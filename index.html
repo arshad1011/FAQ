@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGVOMAC / InQuad FAQ</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+    h1 { text-align: center; color: #2c3e50; }
+    .search { width: 100%; padding: 12px; margin-bottom: 20px; font-size: 16px; }
+    .category { margin: 20px 0; }
+    .faq-item { border: 1px solid #ddd; margin-bottom: 10px; border-radius: 8px; overflow: hidden; }
+    .question { 
+      padding: 15px; background: #f8f9fa; cursor: pointer; 
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .answer { padding: 15px; display: none; background: white; }
+    .active .answer { display: block; }
+    .active .question { background: #e8f0fe; }
+  </style>
+</head>
+<body>
+  <h1>SGVOMAC Interactive FAQ</h1>
+  <input type="text" id="search" class="search" placeholder="Search questions...">
+
+  <div class="category">
+    <h2>Maintenance & Charges</h2>
+    <div class="faq-item">
+      <div class="question">What are the monthly maintenance charges? <span>▼</span></div>
+      <div class="answer">Current rate is ₹X per sq ft. Due by 5th of every month. Late fee applies after 10th.</div>
+    </div>
+    <!-- Add more items -->
+  </div>
+
+  <script>
+    // Accordion functionality
+    document.querySelectorAll('.question').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        item.classList.toggle('active');
+      });
+    });
+
+    // Simple search
+    document.getElementById('search').addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(term) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
